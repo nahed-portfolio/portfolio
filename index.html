@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nahed Sheikh - Marketing Specialist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #1a1a1a;
+            --bg-light: #ffffff;
+            --text-dark: #1a1a1a;
+            --text-light: #ffffff;
+            --accent: #333333;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--bg-light);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--bg-light);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 0.5rem 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--text-dark);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Sections */
+        section {
+            min-height: 100vh;
+            padding: 6rem 2rem 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Hero Section */
+        #hero {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            text-align: center;
+            padding-top: 8rem;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .hero-image {
+            width: 250px;
+            height: 250px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--accent);
+            animation: fadeInScale 1s ease;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* ADD YOUR PROFILE IMAGE HERE */
+            /* Example: background: url('assets/profile.jpg'); */
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-text h2 {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: #cccccc;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .hero-text p {
+            margin-top: 1rem;
+            font-size: 1.1rem;
+            max-width: 600px;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        /* About Section */
+        #about {
+            background: var(--bg-light);
+        }
+
+        .about-content {
+            text-align: center;
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: #cccccc;
+        }
+
+        /* Portfolio Section */
+        #portfolio {
+            background: var(--bg-dark);
+            color: var(--text-light);
+        }
+
+        .portfolio-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .company-work {
+            margin-bottom: 4rem;
+        }
+
+        .company-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .company-header h3 {
+            font-size: 1.8rem;
+        }
+
+        .instagram-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--text-light);
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .instagram-link:hover {
+            background: var(--text-light);
+            color: var(--text-dark);
+        }
+
+        .instagram-icon {
+            width: 24px;
+            height: 24px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1"/></svg>');
+            background-size: contain;
+        }
+
+        .instagram-link:hover .instagram-icon {
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1"/></svg>');
+        }
+
+        .gallery {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            padding: 1rem 0;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .gallery::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .gallery::-webkit-scrollbar-track {
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        .gallery::-webkit-scrollbar-thumb {
+            background: #666666;
+            border-radius: 4px;
+        }
+
+        .gallery-item {
+            flex: 0 0 300px;
+            height: 300px;
+            background: var(--accent);
+            border-radius: 8px;
+            overflow: hidden;
+            scroll-snap-align: start;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img,
+        .gallery-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Skills Section */
+        #skills {
+            background: var(--bg-light);
+        }
+
+        .skills-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-category {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            padding: 2rem;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-category h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .skill-category ul {
+            list-style: none;
+        }
+
+        .skill-category li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #333333;
+        }
+
+        .skill-category li:last-child {
+            border-bottom: none;
+        }
+
+        /* Experience Section */
+        #experience {
+            background: var(--bg-dark);
+            color: var(--text-light);
+        }
+
+        .experience-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .experience-item {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: #252525;
+            border-radius: 8px;
+            border-left: 4px solid var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        .experience-item:hover {
+            background: #2a2a2a;
+            transform: translateX(10px);
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .experience-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .experience-period {
+            color: #cccccc;
+            font-size: 0.9rem;
+        }
+
+        .experience-company {
+            font-size: 1.1rem;
+            color: #aaaaaa;
+            margin-bottom: 1rem;
+        }
+
+        /* Education Section */
+        #education {
+            background: var(--bg-light);
+        }
+
+        .education-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .education-item {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .education-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-item p {
+            color: #cccccc;
+        }
+
+        /* Highlights Section */
+        #highlights {
+            background: var(--bg-dark);
+            color: var(--text-light);
+        }
+
+        .highlights-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .highlights-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .highlight-item {
+            background: #252525;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        .highlight-item:hover {
+            background: #2a2a2a;
+            transform: translateX(10px);
+        }
+
+        .highlight-item::before {
+            content: '★';
+            color: var(--text-light);
+            font-size: 1.5rem;
+            margin-right: 1rem;
+        }
+
+        /* CTA Section */
+        #cta {
+            background: var(--bg-light);
+            text-align: center;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #666666;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Contact Section */
+        #contact {
+            background: var(--bg-dark);
+            color: var(--text-light);
+        }
+
+        .contact-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            text-align: center;
+            padding: 2rem;
+            background: #252525;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: #2a2a2a;
+            transform: translateY(-10px);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 1rem;
+        }
+
+        .contact-item h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item a {
+            color: #cccccc;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .contact-item a:hover {
+            color: var(--text-light);
+        }
+
+        .reel-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.reel-placeholder {
+    background: linear-gradient(135deg, #405DE6, #5B51D8, #833AB4, #C13584, #E1306C, #FD1D1D);
+    border-radius: 8px;
+    padding: 60px 20px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.reel-placeholder:hover {
+    transform: scale(1.05);
+}
+
+.play-icon {
+    font-size: 48px;
+    color: white;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.reel-placeholder p {
+    color: white;
+    font-weight: 500;
+    margin: 0;
+}
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .hero-text h2 {
+                font-size: 1.2rem;
+            }
+
+            section {
+                padding: 5rem 1.5rem 3rem;
+            }
+
+            .about-content h2,
+            .portfolio-content h2,
+            .skills-content h2,
+            .experience-content h2,
+            .education-content h2,
+            .highlights-content h2,
+            .cta-content h2,
+            .contact-content h2 {
+                font-size: 2rem;
+            }
+
+            .gallery-item {
+                flex: 0 0 250px;
+                height: 250px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-image">
+                    <!-- ADD YOUR PROFILE IMAGE HERE -->
+                    <img src="assets/profile.jpeg" alt="Nahed Sheikh">
+                </div>
+                <div class="hero-text">
+                    <h1>Nahed Sheikh</h1>
+                    <h2>Marketing Specialist</h2>
+                    <p>Driving brand visibility and client engagement through innovative marketing strategies</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="about-content">
+                <h2>About Me</h2>
+                <p>I'm a dedicated and proactive Marketing Specialist with a strong foundation in digital marketing, content creation, and client relationship management. My expertise lies in delivering innovative marketing strategies, managing complex campaigns, and driving brand visibility within competitive environments.</p>
+                <p>I'm passionate about leveraging marketing expertise and continuous learning to support organizational growth and maximize brand impact. I thrive in collaborative, cross-functional teams and am committed to enhancing client engagement and ensuring successful project execution.</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">6+</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">5+</div>
+                        <div class="stat-label">Companies</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">1st</div>
+                        <div class="stat-label">Place AI Competition</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio">
+        <div class="container">
+            <div class="portfolio-content">
+                <h2>My Work</h2>
+                
+                <!-- Propel Consult -->
+                <div class="company-work">
+                    <div class="company-header">
+                        <h3>Propel Consult</h3>
+                        <a href="https://www.instagram.com/propelconsult/" class="instagram-link">
+                            <span class="instagram-icon"></span>
+                            View on Instagram
+                        </a>
+                    </div>
+                    <div class="gallery">
+                        <!-- ADD 5 IMAGES FOR PROPEL CONSULT -->
+                        <div class="gallery-item">
+                            <img src="assets/propel/propel_1.jpeg" alt="Propel Consult Work 1"> 
+                        </div>
+                        <div class="gallery-item">
+                            <img src="assets/propel/propel_2.jpeg" alt="Propel Consult Work 1"> 
+                        </div>
+                        
+                        <div class="gallery-item">
+                            <img src="assets/propel/propel_3.jpeg" alt="Propel Consult Work 1"> 
+                        </div>
+                        <div class="gallery-item">
+                            <img src="assets/propel/propel_4.jpeg" alt="Propel Consult Work 1"> 
+                        </div>
+                        <div class="gallery-item">
+                            <img src="assets/propel/propel_5.jpeg" alt="Propel Consult Work 1"> 
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dadabhai Travel -->
+                <div class="company-work">
+                    <div class="company-header">
+                        <h3>Dadabhai Travel</h3>
+                        <a href="https://www.instagram.com/dadabhaitravel/" class="instagram-link">
+                            <span class="instagram-icon"></span>
+                            View on Instagram
+                        </a>
+                    </div>
+                    <div class="gallery">
+                        <!-- ADD 5 IMAGES FOR DADABHAI TRAVEL -->
+                        <div class="gallery-item">
+                            <img src="assets/dadabhai/dadabhai_1.png" alt="Dadabhai Travel Work 1">
+                        </div>
+                        <div class="gallery-item">
+                            
+                            <img src="assets/dadabhai/dadabhai_2.png" alt="Dadabhai Travel Work 1">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="assets/dadabhai/dadabhai_3.png" alt="Dadabhai Travel Work 1">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="assets/dadabhai/dadabhai_4.png" alt="Dadabhai Travel Work 1">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="assets/dadabhai/dadabha_6.jpeg" alt="Dadabhai Travel Work 1">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="assets/dadabhai/7.jpeg" alt="Dadabhai Travel Work 1">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- District Gym -->
+            <div class="company-work">
+                <div class="company-header">
+                    <h3>District Gym</h3>
+                    <a href="https://www.instagram.com/districtgym_bh/" class="instagram-link">
+                        <span class="instagram-icon"></span>
+                        View on Instagram
+                    </a>
+                </div>
+                <div class="gallery">
+                    <!-- Instagram Reel Link -->
+                    <div class="gallery-item">
+                        <a href="https://www.instagram.com/reels/Cy2xImnMPzP/" target="_blank" class="reel-link">
+                            <div class="reel-placeholder">
+                                <span class="play-icon">▶</span>
+                                <p>View Reel on Instagram</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dadabhai Travel -->
+                <div class="company-work">
+                    <div class="company-header">
+                        <h3>Gateway Gulf</h3>
+                        <a href="https://www.instagram.com/gatewaygulfbh/" class="instagram-link">
+                            <span class="instagram-icon"></span>
+                            View on Instagram
+                        </a>
+                    </div>
+                    <div class="gallery">
+                        <!-- ADD 5 IMAGES FOR DADABHAI TRAVEL -->
+                        <div class="gallery-item">
+                            <img src="assets/conference/1.jpeg" alt="Dadabhai Travel Work 1">
+                        </div>
+                        <div class="gallery-item">
+                            
+                            <img src="assets/conference/2.jpg" alt="Dadabhai Travel Work 1">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="assets/conference/3.jpg" alt="Dadabhai Travel Work 1">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <div class="skills-content">
+                <h2>Skills & Expertise</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3>Digital Marketing</h3>
+                        <ul>
+                            <li>Social Media Strategy</li>
+                            <li>SEO & Analytics</li>
+                            <li>Email Marketing</li>
+                            <li>Content Creation</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Management</h3>
+                        <ul>
+                            <li>Brand Management</li>
+                            <li>Project Management</li>
+                            <li>Event Coordination</li>
+                            <li>Client Relationship Management</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Strategy</h3>
+                        <ul>
+                            <li>Market Research & Analysis</li>
+                            <li>Data-Driven Decision Making</li>
+                            <li>Creative Problem Solving</li>
+                            <li>Cross-Functional Collaboration</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="container">
+            <div class="experience-content">
+                <h2>Work Experience</h2>
+                
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div class="experience-title">Marketing Specialist</div>
+                        <div class="experience-period">2024 - Present</div>
+                    </div>
+                    <div class="experience-company">Propel Consult, Bahrain</div>
+                    <p>Increased leads and client satisfaction through enhanced brand visibility and engagement. Created content and optimized SEO for improved campaign performance. Developed targeted email marketing campaigns with higher open and click-through rates.</p>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div class="experience-title">VVIP Relations Coordinator</div>
+                        <div class="experience-period">2024 - 2025</div>
+                    </div>
+                    <div class="experience-company">Bahrain Economic Development Board (EDB)</div>
+                    <p>Coordinated VVIP relations and facilitated high-level engagements. Managed exclusive events including Gateway Gulf, connecting global investors with strategic economic opportunities across the GCC.</p>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div class="experience-title">Commission Sales Associate</div>
+                        <div class="experience-period">2023 - 2024</div>
+                    </div>
+                    <div class="experience-company">ILA Bank, Bahrain</div>
+                    <p>Achieved sales targets by promoting and cross-selling banking products. Built strong client relationships to enhance customer loyalty and maintained in-depth product knowledge.</p>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div class="experience-title">Event Organizer</div>
+                        <div class="experience-period">2019 - 2025</div>
+                    </div>
+                    <div class="experience-company">Bahrain International Circuit</div>
+                    <p>Planned and executed various events, enhancing guest experiences. Collaborated with vendors and stakeholders to ensure seamless event operations and managed all logistics.</p>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div class="experience-title">Assistant Marketing Executive</div>
+                        <div class="experience-period">2021</div>
+                    </div>
+                    <div class="experience-company">Ignite, Bahrain</div>
+                    <p>Launched marketing campaigns, managed client accounts, and conducted competitor analysis to inform marketing strategies and improve positioning.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <div class="container">
+            <div class="education-content">
+                <h2>Education</h2>
+                <div class="education-item">
+                    <h3>Bachelor's in Marketing & Management</h3>
+                    <p>University of Bahrain | 2020 - 2024</p>
+                    <p>Relevant coursework in Marketing Principles and Management Strategies</p>
+                </div>
+                <div class="education-item">
+                    <h3>High School Diploma</h3>
+                    <p>Isa Town Girls Secondary School | Major in Commerce</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlights Section -->
+    <section id="highlights">
+        <div class="container">
+            <div class="highlights-content">
+                <h2>Achievements & Highlights</h2>
+                <div class="highlights-grid">
+                    <div class="highlight-item">
+                        Consistently surpassed customer sign-up targets as a Commission Sales Associate at ILA Bank
+                    </div>
+                    <div class="highlight-item">
+                        Drove major improvements in brand visibility and client engagement as a Marketing Specialist at Propel Consult
+                    </div>
+                    <div class="highlight-item">
+                        Secured 1st Place in a prestigious AI competition in Bahrain for creating an innovative smart glove to assist the deaf and hard of hearing
+                    </div>
+                    <div class="highlight-item">
+                        Successfully planned and executed a variety of events at the Bahrain International Circuit, enhancing guest experiences and ensuring high levels of attendee satisfaction
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Have a Product Idea?</h2>
+                <p>Let's bring your vision to life with strategic marketing solutions</p>
+                <a href="#contact" class="cta-button">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-content">
+                <h2>Let's Connect</h2>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                        </div>
+                        <h3>Phone</h3>
+                        <a href="tel:+97333196400">+973 3319 6400</a>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                        </div>
+                        <h3>Email</h3>
+                        <a href="mailto:nahedsheikh217@gmail.com">nahds217@gmail.com</a>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                <rect x="2" y="9" width="4" height="12"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                        </div>
+                        <h3>LinkedIn</h3>
+                        <a href="https://www.linkedin.com/in/nahed-s-93533a236/" target="_blank">LinkedIn Profile</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Hero section is always visible
+        document.getElementById('hero').classList.add('visible');
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        });
+
+        // Add stagger animation to experience items
+        const experienceItems = document.querySelectorAll('.experience-item');
+        experienceItems.forEach((item, index) => {
+            item.style.animationDelay = `${index * 0.1}s`;
+        });
+    </script>
+</body>
+</html>
