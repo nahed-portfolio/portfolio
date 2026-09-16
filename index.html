@@ -116,23 +116,6 @@
             gap: 2rem;
         }
 
-        .hero-image {
-            width: 250px;
-            height: 250px;
-            border-radius: 8px;
-            overflow: hidden;
-            background: var(--accent);
-            animation: fadeInScale 1s ease;
-        }
-
-        .hero-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            /* ADD YOUR PROFILE IMAGE HERE */
-            /* Example: background: url('assets/profile.jpg'); */
-        }
-
         .hero-text h1 {
             font-size: 3rem;
             margin-bottom: 0.5rem;
@@ -235,6 +218,13 @@
             font-size: 1.8rem;
         }
 
+        .work-subtitle {
+            font-size: 1rem;
+            color: #cccccc;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
         .instagram-link {
             display: inline-flex;
             align-items: center;
@@ -305,6 +295,38 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+        }
+
+        /* Work Highlights */
+        .work-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .work-highlight-item {
+            background: #252525;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        .work-highlight-item:hover {
+            background: #2a2a2a;
+            transform: translateY(-5px);
+        }
+
+        .work-highlight-item h4 {
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .work-highlight-item p {
+            color: #cccccc;
+            font-size: 0.95rem;
+            line-height: 1.6;
         }
 
         /* Skills Section */
@@ -597,17 +619,6 @@
             }
         }
 
-        @keyframes fadeInScale {
-            from {
-                opacity: 0;
-                transform: scale(0.8);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
         /* Responsive */
         @media (max-width: 768px) {
             nav ul {
@@ -666,14 +677,10 @@
     <section id="hero">
         <div class="container">
             <div class="hero-content">
-                <div class="hero-image">
-                    <!-- ADD YOUR PROFILE IMAGE HERE -->
-                    <img src="assets/profile.jpeg" alt="Nahed Sheikh">
-                </div>
                 <div class="hero-text">
                     <h1>Nahed Sheikh</h1>
-                    <h2>Marketing Specialist</h2>
-                    <p>Driving brand visibility and client engagement through innovative marketing strategies</p>
+                    <h2>Marketing Specialist | Digital Marketing | Content | Events</h2>
+                    <p>Creating engaging campaigns, content, and experiences that connect brands with their audiences.</p>
                 </div>
             </div>
         </div>
@@ -693,8 +700,12 @@
                         <div class="stat-label">Years Experience</div>
                     </div>
                     <div class="stat-card">
+                        <div class="stat-number">20+</div>
+                        <div class="stat-label">Marketing & Event Projects</div>
+                    </div>
+                    <div class="stat-card">
                         <div class="stat-number">5+</div>
-                        <div class="stat-label">Companies</div>
+                        <div class="stat-label">Organizations</div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-number">1st</div>
@@ -720,23 +731,33 @@
                             View on Instagram
                         </a>
                     </div>
+                    <p class="work-subtitle">HR Conference</p>
                     <div class="gallery">
-                        <!-- ADD 5 IMAGES FOR PROPEL CONSULT -->
                         <div class="gallery-item">
-                            <img src="assets/propel/propel_1.jpeg" alt="Propel Consult Work 1"> 
+                            <img src="assets/propel/propel_1.jpeg" alt="Propel Consult HR Conference 1">
                         </div>
                         <div class="gallery-item">
-                            <img src="assets/propel/propel_2.jpeg" alt="Propel Consult Work 1"> 
-                        </div>
-                        
-                        <div class="gallery-item">
-                            <img src="assets/propel/propel_3.jpeg" alt="Propel Consult Work 1"> 
+                            <img src="assets/propel/propel_2.png" alt="Propel Consult HR Conference 2">
                         </div>
                         <div class="gallery-item">
-                            <img src="assets/propel/propel_4.jpeg" alt="Propel Consult Work 1"> 
+                            <img src="assets/propel/propel_4.jpeg" alt="Propel Consult HR Conference 4">
                         </div>
                         <div class="gallery-item">
-                            <img src="assets/propel/propel_5.jpeg" alt="Propel Consult Work 1"> 
+                            <img src="assets/propel/propel_5.jpeg" alt="Propel Consult HR Conference 5">
+                        </div>
+                    </div>
+                    <div class="work-highlights">
+                        <div class="work-highlight-item">
+                            <h4>Campaign Development</h4>
+                            <p>Building the creative direction and visual language behind each conference campaign.</p>
+                        </div>
+                        <div class="work-highlight-item">
+                            <h4>Audience Targeting</h4>
+                            <p>Creating content tailored to HR professionals, business leaders, and industry decision-makers.</p>
+                        </div>
+                        <div class="work-highlight-item">
+                            <h4>Event Coverage</h4>
+                            <p>Bringing the conference experience to life through real-time social content and event highlights.</p>
                         </div>
                     </div>
                 </div>
@@ -751,71 +772,114 @@
                         </a>
                     </div>
                     <div class="gallery">
-                        <!-- ADD 5 IMAGES FOR DADABHAI TRAVEL -->
                         <div class="gallery-item">
                             <img src="assets/dadabhai/dadabhai_1.png" alt="Dadabhai Travel Work 1">
                         </div>
                         <div class="gallery-item">
-                            
-                            <img src="assets/dadabhai/dadabhai_2.png" alt="Dadabhai Travel Work 1">
+                            <img src="assets/dadabhai/dadabhai_2.png" alt="Dadabhai Travel Work 2">
                         </div>
                         <div class="gallery-item">
-                            <img src="assets/dadabhai/dadabhai_3.png" alt="Dadabhai Travel Work 1">
+                            <img src="assets/dadabhai/dadabhai_3.png" alt="Dadabhai Travel Work 3">
                         </div>
                         <div class="gallery-item">
-                            <img src="assets/dadabhai/dadabhai_4.png" alt="Dadabhai Travel Work 1">
+                            <img src="assets/dadabhai/dadabhai_4.png" alt="Dadabhai Travel Work 4">
                         </div>
                         <div class="gallery-item">
-                            <img src="assets/dadabhai/dadabha_6.jpeg" alt="Dadabhai Travel Work 1">
+                            <img src="assets/dadabhai/dadabha_6.jpeg" alt="Dadabhai Travel Work 5">
                         </div>
                         <div class="gallery-item">
-                            <img src="assets/dadabhai/7.jpeg" alt="Dadabhai Travel Work 1">
+                            <img src="assets/dadabhai/7.jpeg" alt="Dadabhai Travel Work 6">
                         </div>
                     </div>
                 </div>
 
                 <!-- District Gym -->
-            <div class="company-work">
-                <div class="company-header">
-                    <h3>District Gym</h3>
-                    <a href="https://www.instagram.com/districtgym_bh/" class="instagram-link">
-                        <span class="instagram-icon"></span>
-                        View on Instagram
-                    </a>
-                </div>
-                <div class="gallery">
-                    <!-- Instagram Reel Link -->
-                    <div class="gallery-item">
-                        <a href="https://www.instagram.com/reels/Cy2xImnMPzP/" target="_blank" class="reel-link">
-                            <div class="reel-placeholder">
-                                <span class="play-icon">▶</span>
-                                <p>View Reel on Instagram</p>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Dadabhai Travel -->
                 <div class="company-work">
                     <div class="company-header">
-                        <h3>Gateway Gulf</h3>
+                        <h3>District Gym</h3>
+                        <a href="https://www.instagram.com/districtgym_bh/" class="instagram-link">
+                            <span class="instagram-icon"></span>
+                            View on Instagram
+                        </a>
+                    </div>
+                    <div class="gallery">
+                        <div class="gallery-item">
+                            <a href="https://www.instagram.com/reels/Cy2xImnMPzP/" target="_blank" class="reel-link">
+                                <div class="reel-placeholder">
+                                    <span class="play-icon">▶</span>
+                                    <p>View Reel on Instagram</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Events -->
+                <div class="company-work">
+                    <div class="company-header">
+                        <h3>Events</h3>
                         <a href="https://www.instagram.com/gatewaygulfbh/" class="instagram-link">
                             <span class="instagram-icon"></span>
                             View on Instagram
                         </a>
                     </div>
                     <div class="gallery">
-                        <!-- ADD 5 IMAGES FOR DADABHAI TRAVEL -->
                         <div class="gallery-item">
-                            <img src="assets/conference/1.jpeg" alt="Dadabhai Travel Work 1">
+                            <img src="assets/conference/1761144203384.jpg.jpeg" alt="Events - image 1">
                         </div>
                         <div class="gallery-item">
-                            
-                            <img src="assets/conference/2.jpg" alt="Dadabhai Travel Work 1">
+                            <img src="assets/conference/DSC07963.JPG (1).jpeg" alt="Events - image 2">
                         </div>
                         <div class="gallery-item">
-                            <img src="assets/conference/3.jpg" alt="Dadabhai Travel Work 1">
+                            <img src="assets/conference/1761144203509.jpg.jpeg" alt="Events - image 3">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="assets/conference/images (10).jpg.jpeg" alt="Events - image 4">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="assets/conference/1.jpeg" alt="Events - image 5">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="assets/conference/images (11).jpg.jpeg" alt="Events - image 6">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="assets/conference/2.jpg" alt="Events - image 7">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="assets/conference/images (12).jpg.jpeg" alt="Events - image 8">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="assets/conference/3.jpg" alt="Events - image 9">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="assets/conference/IMG_9870 (1).jpg" alt="Events - image 10">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="assets/conference/DSC07822.JPG (1).jpeg" alt="Events - image 11">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="assets/conference/IMG_9891 (1).jpg" alt="Events - image 12">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="assets/conference/DSC07822.JPG (2).jpeg" alt="Events - image 13">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="assets/conference/wec-pressconference-20250921-1-640x480 (1).jpg.jpeg" alt="Events - image 14">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="assets/conference/DSC07866.JPG (1).jpeg" alt="Events - image 15">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="assets/conference/wec-pressconference-20250921-2-640x480 (1).jpg.jpeg" alt="Events - image 16">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="assets/conference/DSC07867.JPG (1).jpeg" alt="Events - image 17">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="assets/conference/WhatsApp Image 2026-09-16 at 9.30.24 AM.jpeg" alt="Events - image 18">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="assets/conference/DSC07948.JPG (1).jpeg" alt="Events - image 19">
                         </div>
                     </div>
                 </div>
