@@ -524,6 +524,38 @@
             box-shadow: 0 10px 30px rgba(0,0,0,0.3);
         }
 
+        /* Download CV buttons */
+        .cv-button {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 0.9rem 2.5rem;
+            border: 2px solid var(--text-light);
+            color: var(--text-light);
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease 0.8s both;
+        }
+
+        .cv-button:hover {
+            background: var(--text-light);
+            color: var(--text-dark);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button.cta-button-outline {
+            background: transparent;
+            color: var(--text-dark);
+            border: 2px solid var(--text-dark);
+        }
+
         /* Contact Section */
         #contact {
             background: var(--bg-dark);
@@ -681,6 +713,7 @@
                     <h1>Nahed Sheikh</h1>
                     <h2>Marketing Specialist | Digital Marketing | Content | Events</h2>
                     <p>Creating engaging campaigns, content, and experiences that connect brands with their audiences.</p>
+                    <a href="assets/Nahed-Sheikh-CV-2026.pdf" class="cv-button" download="Nahed-Sheikh-CV-2026.pdf">Download CV</a>
                 </div>
             </div>
         </div>
@@ -1016,7 +1049,10 @@
             <div class="cta-content">
                 <h2>Have a Product Idea?</h2>
                 <p>Let's bring your vision to life with strategic marketing solutions</p>
-                <a href="#contact" class="cta-button">Get In Touch</a>
+                <div class="cta-buttons">
+                    <a href="#contact" class="cta-button">Get In Touch</a>
+                    <a href="assets/Nahed-Sheikh-CV-2026.pdf" class="cta-button cta-button-outline" download="Nahed-Sheikh-CV-2026.pdf">Download CV</a>
+                </div>
             </div>
         </div>
     </section>
